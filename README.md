@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FamTies Next Exact — placement guide
 
-## Getting Started
+This archive contains the rewritten Next.js App Router files that preserve your original FamTies design while switching authentication to Clerk.
 
-First, run the development server:
+## Replace these files in your Next.js project
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- `proxy.ts` → project root
+- `app/layout.tsx`
+- `app/globals.css`
+- `app/page.tsx`
+- `app/about/page.tsx`
+- `app/contact/page.tsx`
+- `app/create-tree/page.tsx`
+- `app/dashboard/page.tsx`
+- `app/privacy-policy/page.tsx`
+- `app/terms/page.tsx`
+- `app/view-tree/page.tsx`
+- `app/login/page.tsx`
+- `app/signup/page.tsx`
+- `app/sign-in/[[...sign-in]]/page.tsx`
+- `app/sign-up/[[...sign-up]]/page.tsx`
+- `app/components/Navbar.tsx`
+- `app/components/Footer.tsx`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Assets to copy
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `public/assets/favicon.ico`
+- `public/assets/logo.png`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How to use
 
-## Learn More
+1. Copy the files into your Next.js project.
+2. Keep your existing `package.json`, `tsconfig.json`, `next.config.ts`, and lockfile.
+3. Make sure `@clerk/nextjs` is installed.
+4. Run the dev server.
 
-To learn more about Next.js, take a look at the following resources:
+## Notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The visual structure follows your original pages.
+- The login and signup buttons now open Clerk authentication.
+- `dashboard` and `create-tree` are protected.
+- `view-tree` stays public as the demo page.

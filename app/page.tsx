@@ -1,65 +1,16 @@
-import Image from "next/image";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
-export default function Home() {
+const PAGE_CSS = "/* ===== This CSS is mainly focused for index page ===== */\r\n\r\n/* ===== General ===== */\r\nbody {\r\n  font-family: \"Roboto\", sans-serif;\r\n  background: linear-gradient(135deg, #e9f7ef, #e3f2fd);\r\n  color: #333;\r\n  margin: 0;\r\n  padding: 0;\r\n}\r\n\r\n/* ===== Navbar ===== */\r\n.navbar {\r\n  background-color: #fff !important;\r\n  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);\r\n  padding: 10px 0;\r\n}\r\n\r\n.navbar-brand {\r\n  font-weight: 700;\r\n  color: #5b8def !important;\r\n}\r\n\r\n.nav-link {\r\n  color: #0f172a !important;\r\n  font-weight: 500;\r\n  transition: 0.3s;\r\n}\r\n\r\n.nav-link:hover,\r\n.nav-link.active {\r\n  color: #5b8def !important;\r\n}\r\n\r\n/* ===== Hero Section ===== */\r\n.hero {\r\n  text-align: center;\r\n  padding: 100px 20px;\r\n}\r\n\r\n.hero h1 {\r\n  font-weight: 700;\r\n  color: #0f172a;\r\n}\r\n\r\n.hero p {\r\n  color: #374151;\r\n  font-size: 1.1rem;\r\n  max-width: 700px;\r\n  margin: 0 auto 30px;\r\n}\r\n\r\n/* ===== Features Section ===== */\r\n.features-section {\r\n  background: #ffffffb0;\r\n  border-radius: 20px;\r\n  margin: 50px auto;\r\n  padding: 60px 20px;\r\n  width: 96%;\r\n  box-shadow: 0 6px 18px rgba(12, 20, 32, 0.05);\r\n}\r\n\r\n.feature-card {\r\n  border: none;\r\n  border-radius: 16px;\r\n  transition: all 0.3s ease;\r\n  background: #f9fafb;\r\n  padding: 25px 15px;\r\n}\r\n\r\n.feature-card:hover {\r\n  transform: translateY(-6px);\r\n  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);\r\n  background: #ffffff;\r\n}\r\n\r\n.feature-card img {\r\n  width: 70px;\r\n  margin-bottom: 15px;\r\n}\r\n\r\n.feature-card h5 {\r\n  font-weight: 600;\r\n  margin-bottom: 10px;\r\n  color: #111827;\r\n}\r\n\r\n.feature-card p {\r\n  color: #6b7280;\r\n  font-size: 0.95rem;\r\n}\r\n\r\n@media (max-width: 768px) {\r\n      .features-section {\r\n        width: 98%;\r\n        padding: 40px 20px;\r\n      }\r\n    }\r\n";
+const PAGE_HTML = "<section class=\"hero\">\n<div class=\"container\">\n<h1 class=\"display-5 mb-3\">Preserve Your Family Legacy</h1>\n<p>\r\n          Build and share your family tree with simplicity, beauty, and care.\r\n        </p>\n<a class=\"btn btn-primary btn-lg me-3\" href=\"/signup\">Get Started</a>\n<a class=\"btn btn-outline-secondary btn-lg\" href=\"/view-tree\">See Demo</a>\n</div>\n</section>\n<section class=\"features-section text-center\">\n<div class=\"container\">\n<div class=\"row g-4\">\n<div class=\"col-md-4 col-sm-6\">\n<div class=\"feature-card h-100\">\n<img alt=\"Discover Connections\" src=\"https://cdn-icons-png.flaticon.com/512/4205/4205191.png\"/>\n<h5>Discover Connections</h5>\n<p>\r\n                Trace your ancestry and uncover relationships across generations\r\n                effortlessly.\r\n              </p>\n</div>\n</div>\n<div class=\"col-md-4 col-sm-6\">\n<div class=\"feature-card h-100\">\n<img alt=\"Protect Memories\" src=\"https://cdn-icons-png.flaticon.com/512/1828/1828817.png\"/>\n<h5>Protect Memories</h5>\n<p>\r\n                Safely store and share photos, stories, and milestones that\r\n                define your family\u2019s journey.\r\n              </p>\n</div>\n</div>\n<div class=\"col-md-4 col-sm-6\">\n<div class=\"feature-card h-100\">\n<img alt=\"Stay Connected\" src=\"https://cdn-icons-png.flaticon.com/512/2991/2991148.png\"/>\n<h5>Stay Connected</h5>\n<p>\r\n                Keep in touch with family members, celebrate events, and grow\r\n                together digitally.\r\n              </p>\n</div>\n</div>\n<!-- New Tile 1 -->\n<div class=\"feature-card\">\n<img alt=\"Preserve Heritage\" src=\"https://img.icons8.com/color/96/000000/genealogy.png\"/>\n<h3>Preserve Heritage</h3>\n<p>\r\n              Honor your roots by documenting family traditions, origins, and\r\n              generations of stories.\r\n            </p>\n</div>\n<!-- New Tile 2 -->\n<div class=\"feature-card\">\n<img alt=\"Collaborate Together\" src=\"https://img.icons8.com/color/96/000000/teamwork--v1.png\"/>\n<h3>Collaborate Together</h3>\n<p>\r\n              Invite relatives to contribute and grow your family tree together\r\n              in real time.\r\n            </p>\n</div>\n<!-- New Tile 3 -->\n<div class=\"feature-card\">\n<img alt=\"Global Connections\" src=\"https://img.icons8.com/color/96/000000/globe-earth.png\"/>\n<h3>Global Connections</h3>\n<p>\r\n              Discover and connect with extended family members across countries\r\n              and cultures.\r\n            </p>\n</div>\n</div>\n</div>\n</section>\n<section class=\"hero\">\n<div class=\"container\">\n<h1 class=\"display-5 mb-3\">Preserve Your Family Legacy</h1>\n<p>\r\n          Build and share your family tree with simplicity, beauty, and care.\r\n        </p>\n<a class=\"btn btn-primary btn-lg me-3\" href=\"/signup\">Get Started</a>\n<a class=\"btn btn-outline-secondary btn-lg\" href=\"/dashboard\">See Demo</a>\n</div>\n</section>";
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      <style dangerouslySetInnerHTML={{ __html: PAGE_CSS }} />
+      <Navbar />
+      <div dangerouslySetInnerHTML={{ __html: PAGE_HTML }} />
+      <Footer />
+    </>
   );
 }

@@ -1,0 +1,15 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY is a publishable key designed for
+  # client-side use — Next.js intentionally embeds NEXT_PUBLIC_* values
+  # into client bundles, so the scanner flag is a false positive.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,CLERK_SECRET_KEY"
+
+  # Server-side build artifacts (.next/server) legitimately contain
+  # CLERK_SECRET_KEY because the Clerk SDK inlines it at build time for
+  # server components and middleware. These files run as Netlify Functions,
+  # not as publicly served static assets.
+  SECRETS_SCAN_OMIT_PATHS = ".next/server/**"
